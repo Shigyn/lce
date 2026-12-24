@@ -3,12 +3,12 @@ var $=function(s){return document.querySelector(s)},P=window.P,PRIX=window.PRIX,
 function lire(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}
 function ecrire(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
 var pan;try{pan=JSON.parse(lire('lce-panier'))||{}}catch(e){pan={}}
-var eur=function(x){return x.toFixed(2).replace('.',',')+' €'};
+var eur=function(x){return (x%1?x.toFixed(2).replace('.',','):x)+' €'};
 var tiroir=$('#tiroir'),age=$('#age');
 function dessine(){
   var ids=Object.keys(pan).filter(function(i){return P[i]&&pan[i]>0}),n=0;
   $('#lignes').innerHTML=ids.map(function(i){n+=pan[i];return '<div class="ligne"><img src="img/'+i+'-p.webp" alt=""><div><b>'+P[i].n+'</b><small>'+P[i].g+', '+eur(PRIX)+'</small></div><div class="qte"><button data-q="-1" data-i="'+i+'" aria-label="Retirer un '+P[i].n+'">−</button><span>'+pan[i]+'</span><button data-q="1" data-i="'+i+'" aria-label="Ajouter un '+P[i].n+'">+</button></div></div>'}).join('')||'<p class="note">Votre panier est vide. Choisissez un parfum pour commencer.</p>';
-  $('#t-bas').innerHTML=n?'<div class="total"><span>Total</span><span class="prix">'+eur(n*PRIX)+'</span></div><button class="btn" id="cmd">Commander</button><p class="note" id="cmd-note" role="status">Prix d’exemple.</p>':'';
+  $('#t-bas').innerHTML=n?(n>=10?'<div class="rem"><span>Offre 10 flacons à 75 €</span><b>−'+eur(Math.floor(n/10)*25)+'</b></div>':'<p class="note">Encore '+(10-n)+' pour profiter des 10 flacons à 75 €.</p>')+'<div class="rem"><span>Frais d’envoi</span><span>à définir avec vous</span></div><div class="total"><span>Total</span><span class="prix">'+eur(n*PRIX-Math.floor(n/10)*25)+'</span></div><button class="btn" id="cmd">Commander</button><p class="note" id="cmd-note" role="status"></p>':'';
   $('.nb').textContent=n;ecrire('lce-panier',JSON.stringify(pan));
 }
 document.addEventListener('click',function(e){

@@ -86,3 +86,4 @@ dialog{border:0;color:inherit}dialog::backdrop{background:#02161dcc}
 .contact{grid-template-columns:1fr}.c-txt{padding:44px var(--g) 0}.contact .paire{height:210px;margin-top:26px}.contact .flacon{height:300px}form{padding:44px var(--g) 60px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.promo{background:var(--jaune);padding:20px var(--g);font-size:18px;text-align:center}.promo b{font:900 30px/1 'Big Shoulders Display',sans-serif;margin-right:8px}.rem{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
